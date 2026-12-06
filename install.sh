@@ -50,6 +50,10 @@ if [ -e "$HOME/.config/neru/config.toml" ] && [ ! -L "$HOME/.config/neru/config.
   mv "$HOME/.config/neru/config.toml" "$HOME/.config/neru/config.toml.bak-$STAMP"
 fi
 ln -sfn "$REPO/neru/config.toml" "$HOME/.config/neru/config.toml"
+chmod +x "$REPO/neru/keyd-drag.sh"
+ln -sfn "$REPO/neru/keyd-drag.sh" "$HOME/.config/neru/keyd-drag.sh"
+# neru's mouse-mode hooks talk to keyd (hold Shift+L to drag) through its socket
+getent group keyd >/dev/null && sudo usermod -aG keyd "$USER"
 "$HOME/.local/bin/neru" config validate | head -1
 
 echo "==> GNOME settings"

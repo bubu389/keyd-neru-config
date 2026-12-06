@@ -95,15 +95,32 @@ indicator = "Mouse"
 "a" = "action move_mouse_relative --dx=-10 --dy=0"
 "s" = "action move_mouse_relative --dx=0 --dy=10"
 "d" = "action move_mouse_relative --dx=10 --dy=0"
+# While dragging (Shift+L held), Shift is down, so Shift+letters move too
+"Shift+W" = "action move_mouse_relative --dx=0 --dy=-10"
+"Shift+A" = "action move_mouse_relative --dx=-10 --dy=0"
+"Shift+S" = "action move_mouse_relative --dx=0 --dy=10"
+"Shift+D" = "action move_mouse_relative --dx=10 --dy=0"
+"Shift+H" = "action move_mouse_relative --dx=-10 --dy=0"
+"Shift+J" = "action move_mouse_relative --dx=0 --dy=10"
+"Shift+K" = "action move_mouse_relative --dx=0 --dy=-10"
 "Shift+Up" = "action move_mouse_relative --dx=0 --dy=-50"
 "Shift+Down" = "action move_mouse_relative --dx=0 --dy=50"
 "Shift+Left" = "action move_mouse_relative --dx=-50 --dy=0"
 "Shift+Right" = "action move_mouse_relative --dx=50 --dy=0"
+# Shift+L: keyd turns it into a real held left button in this mode (hold = drag,
+# see keyd-drag.sh). This binding is the fallback if keyd is unreachable.
 "Shift+L" = "action left_click"
 "." = "action right_click"
 "," = "action middle_click"
 "Shift+I" = "action left_click --state down"
 "Shift+U" = "action left_click --state up"
+
+# Hooks: enable keyd's hold-to-drag Shift+L only while in mouse mode
+[hooks]
+on_mode_enter = "exec ~/.config/neru/keyd-drag.sh enter"
+on_mode_exit = "exec ~/.config/neru/keyd-drag.sh exit"
+on_ready = "exec ~/.config/neru/keyd-drag.sh exit"
+on_quit = "exec ~/.config/neru/keyd-drag.sh exit"
 
 # Macros
 # See https://github.com/y3owk1n/neru/blob/main/docs/reference/configuration.md#macros

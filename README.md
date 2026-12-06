@@ -32,7 +32,8 @@ CapsLock never toggles caps; holding it activates the caps layer.
 | Caps + e | neru scroll mode |
 
 **Mouse mode:** hjkl / wasd / arrows move (hold to glide and accelerate), Shift+arrows move faster,
-Shift+L left click, `.` right click, `,` middle click, Shift+I / Shift+U press / release left button (drag), Esc exits.
+Shift+L left click; **hold Shift+L to drag** (move with Shift+wasd/hjkl while holding, let go to drop),
+`.` right click, `,` middle click, Shift+I / Shift+U press / release left button, Esc exits.
 
 **Hints:** type a label to move the cursor there, then Shift+L / `.` / `,` to click.
 
@@ -42,5 +43,6 @@ Shift+L left click, `.` right click, `,` middle click, Shift+I / Shift+U press /
 
 - `keyd/default.conf`: goes to `/etc/keyd/default.conf`
 - `neru/config.toml`: symlinked to `~/.config/neru/config.toml`
+- `neru/keyd-drag.sh`: neru hooks call it so keyd turns Shift+L into a held mouse button only in mouse mode
 - `udev/99-neru-uinput.rules`: lets neru use `/dev/uinput` (group `input`)
 - `install.sh`: installs everything (Ubuntu/Debian)

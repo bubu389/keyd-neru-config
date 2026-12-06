@@ -14,6 +14,10 @@ echo "==> keyd config"
 sudo mkdir -p /etc/keyd
 [ -f /etc/keyd/default.conf ] && sudo cp /etc/keyd/default.conf "/etc/keyd/default.conf.bak-$STAMP"
 sudo install -m644 "$REPO/keyd/default.conf" /etc/keyd/default.conf
+# keyd must grab the keyboard before neru; this drop-in stops/starts neru around every keyd (re)start
+sudo mkdir -p /etc/systemd/system/keyd.service.d
+sed "s/__USER__@/$USER@/g" "$REPO/systemd/keyd-neru-order.conf" | sudo tee /etc/systemd/system/keyd.service.d/neru-order.conf >/dev/null
+sudo systemctl daemon-reload
 sudo systemctl enable keyd
 sudo systemctl restart keyd
 

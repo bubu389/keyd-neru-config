@@ -13,7 +13,7 @@ cd ~/keyd-neru-config
 Then log out and back in (needed the first time for the `input` group and neru's GNOME extension).
 Your neru config is symlinked to `neru/config.toml` in this repo, so edits can be committed and pushed.
 keyd's config is copied to `/etc/keyd/default.conf`. After changing it, re-run `./install.sh` or
-`sudo cp keyd/default.conf /etc/keyd/ && sudo systemctl restart keyd && systemctl --user restart neru`.
+`sudo cp keyd/default.conf /etc/keyd/ && sudo systemctl restart keyd` (the drop-in restarts neru in the right order).
 
 ## Keys
 
@@ -44,5 +44,6 @@ Shift+L left click; **hold Shift+L to drag** (move with Shift+wasd/hjkl while ho
 - `keyd/default.conf`: goes to `/etc/keyd/default.conf`
 - `neru/config.toml`: symlinked to `~/.config/neru/config.toml`
 - `neru/keyd-drag.sh`: neru hooks call it so, only in mouse mode, Shift switches keyd to its `[mdrag]` layer (L = held left button, no Shift sent to apps, so Brave tab drags work)
+- `systemd/keyd-neru-order.conf`: keyd drop-in that stops neru before keyd starts and restarts it after (keyd must grab the keyboard first, or Caps stops working)
 - `udev/99-neru-uinput.rules`: lets neru use `/dev/uinput` (group `input`)
 - `install.sh`: installs everything (Ubuntu/Debian)

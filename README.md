@@ -43,6 +43,6 @@ Shift+L left click; **hold Shift+L to drag** (move with Shift+wasd/hjkl while ho
 
 - `keyd/default.conf`: goes to `/etc/keyd/default.conf`
 - `neru/config.toml`: symlinked to `~/.config/neru/config.toml`
-- `neru/keyd-drag.sh`: neru hooks call it so keyd turns Shift+L into a held mouse button only in mouse mode
+- `neru/keyd-drag.sh`: neru hooks call it so, only in mouse mode, Shift switches keyd to its `[mdrag]` layer (L = held left button, no Shift sent to apps, so Brave tab drags work)
 - `udev/99-neru-uinput.rules`: lets neru use `/dev/uinput` (group `input`)
 - `install.sh`: installs everything (Ubuntu/Debian)

@@ -61,6 +61,12 @@ getent group keyd >/dev/null && sudo usermod -aG keyd "$USER"
 "$HOME/.local/bin/neru" config validate | head -1
 
 echo "==> GNOME settings"
+# Caps Lock can never lock, even if keyd misses the key (keyd still uses Caps as its layer key)
+opts="$(gsettings get org.gnome.desktop.input-sources xkb-options)"
+case "$opts" in *caps:none*) ;; *)
+  if [ "$opts" = "@as []" ] || [ "$opts" = "[]" ]; then new="['caps:none']"; else new="${opts%]}, 'caps:none']"; fi
+  gsettings set org.gnome.desktop.input-sources xkb-options "$new" ;;
+esac
 # Screen reader off and its shortcut cleared; Orca removed so it can't be toggled by accident
 gsettings set org.gnome.desktop.a11y.applications screen-reader-enabled false || true
 gsettings set org.gnome.settings-daemon.plugins.media-keys screenreader "[]" || true
